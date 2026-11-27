@@ -1,0 +1,28 @@
+Sortera bären på två sätt!
+Efter färg eller storlek?
+Sortera efter färg!
+Sortera efter storlek!
+rött bär
+blått bär
+litet bär
+stort bär
+stort rött bär
+litet rött bär
+stort blått bär
+litet blått bär
+Rött!
+Blått!
+Litet!
+Stort!
+Nej, det här är den röda korgen.
+Nej, det här är den blå korgen.
+Nej, det här är den lilla korgen.
+Nej, det här är den stora korgen.
+Samma bär! Nu sorterar vi efter storlek!
+Samma bär! Nu sorterar vi efter färg!
+Titta! Samma bär, men andra högar!
+den röda korgen.
+den blå korgen.
+den lilla korgen.
+den stora korgen.
+Välj ett sätt till!
