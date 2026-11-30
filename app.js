@@ -197,7 +197,9 @@ function layout() {
   L.againX = W * 0.5;
   L.againY = H * (porträtt ? 0.84 : 0.86);
 
-  const bubW = Math.min(W * 0.70, 700);
+  /* Kottens hörn (80×80 uppe till vänster) ska vara tomt: på smala skärmar hålls bubblan
+     innanför x=80 i stället för att växa in i hörnet */
+  const bubW = Math.min(W * 0.70, 700, W - 164);
   L.bubble = { x: W * 0.5 - bubW / 2, y: H * 0.026, w: bubW, h: clamp(H * 0.075, 50, 78) };
 
   const cw = Math.min((W - 3 * 14 * U) / 2, 300, H * 0.34);
