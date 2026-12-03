@@ -688,8 +688,8 @@ function drawIntro() {
     const b = { rod: i < 2, stor: i % 2 === 0 };
     drawBär(b, W / 2 + (i - 1.5) * L.itemR * 2.1, y, L.itemR * 0.9, G.t, false, true);
   }
-  fitText('TVÅ SÄTT ATT SORTERA', W * 0.5, H * 0.115, clamp(W * 0.062, 24, 52), COL.ink, 'center');
-  fitText('samma bär – andra högar', W * 0.5, H * 0.115 + clamp(W * 0.055, 22, 40), clamp(W * 0.030, 13, 22), COL.dim, 'center', 'normal');
+  fitText('TVÅ SÄTT ATT SORTERA', W * 0.5, H * 0.115, clamp(W * 0.062, 24, 52), W * 0.92, COL.ink, 'center');
+  fitText('samma bär – andra högar', W * 0.5, H * 0.115 + clamp(W * 0.055, 22, 40), clamp(W * 0.030, 13, 22), W * 0.92, COL.dim, 'center', 'normal');
   drawVidare(L.playX, L.playY, L.playR, 'play', 'BÖRJA');
 }
 
@@ -743,9 +743,9 @@ function drawByt() {
   drawKotten();
   const p = clamp(G.bytT / 0.35, 0, 1);
   ctx.globalAlpha = p;
-  fitText('SAMMA BÄR', W * 0.5, H * 0.36, clamp(W * 0.075, 26, 64), COL.ink, 'center');
+  fitText('SAMMA BÄR', W * 0.5, H * 0.36, clamp(W * 0.075, 26, 64), W * 0.92, COL.ink, 'center');
   fitText('nu sorterar vi efter ' + (annatMode() === 'farg' ? 'färg' : 'storlek'),
-    W * 0.5, H * 0.44, clamp(W * 0.034, 14, 26), COL.dim, 'center', 'normal');
+    W * 0.5, H * 0.44, clamp(W * 0.034, 14, 26), W * 0.92, COL.dim, 'center', 'normal');
   ctx.globalAlpha = 1;
   drawVidare(W * 0.5, Math.min(H * 0.66, L.gy - 50), L.playR * 0.62, 'play', 'nästa');
 }
