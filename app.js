@@ -9,6 +9,11 @@ const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const live = document.getElementById('sr');
 
+/* Skolappar's snippet (class mode): one game – the same eight berries sorted both ways – is a
+   round; its result is the share of the 16 placements that were right at the first try. */
+const report = (name, value) => window.skolappar?.event(name, value);
+let rundaMiss = 0;
+
 const FARG = {
   rod: { namn: 'rött bär', f: '#d8423f', d: '#9d2626', l: '#f4908c' },
   bla: { namn: 'blått bär', f: '#5a6ac8', d: '#39418f', l: '#9aa8f0' }
@@ -267,6 +272,8 @@ function startSpel() {
   makeItems();
   shuffleSlots();
   G.mening = '';
+  rundaMiss = 0;
+  report('round_start');
   goVal(true);
 }
 function goVal(first) {
@@ -310,6 +317,8 @@ function place(b, k) {
     G.sel = null;
     G.wrongT = 0.7; G.shakeK = k;
     sfx.wrong();
+    if (!G.fel[b.id]) rundaMiss++;
+    report('hint');
     G.fel[b.id] = (G.fel[b.id] || 0) + 1;
     say('Nej, det här är ' + korg.namn + '.');
     if (G.fel[b.id] >= 2) { G.glowK = correctK(b); G.glowT = 6; }
@@ -327,6 +336,7 @@ function nästaSteg() {
   } else {
     G.stars = 3;
     G.screen = 'jamfor';
+    report('round_done', Math.round(100 * (16 - rundaMiss) / 16));
     G.klarT = 0;
     konfetti();
     sfx.win();
